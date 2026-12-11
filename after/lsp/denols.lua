@@ -14,11 +14,11 @@ return {
 
     -- resolve monorepo
     if (deno_lock_root
-          and (not project_root
-            or #deno_lock_root > #project_root))
-        or (deno_root
-          and (not project_root
-            or #deno_root >= #project_root))
+        and (not project_root
+          or #deno_lock_root > #project_root))
+      or (deno_root
+        and (not project_root
+          or #deno_root >= #project_root))
     then
       -- deno config is closer than or equal to package manager lock,
       -- or deno lock is closer than package manager lock. Attach at the project root,
