@@ -52,18 +52,20 @@ M.get = function()
 
   hl('Ignore', C.snow_0)
 
-  hl('Error', C.snow_2, C.aurora_red)
+  hl('Error', C.accent_text, C.aurora_red)
 
   hl('Todo', C.aurora_yellow, '', { bold = true })
 
   --- Diff ---
+  local diff = C.diff
   hl('Added', C.aurora_green, '')
   hl('Changed', C.aurora_yellow, '')
   hl('Removed', C.aurora_red, '')
-  hl('DiffAdd', { link = 'Added' })
-  hl('DiffChange', { link = 'Changed' })
-  hl('DiffDelete', { link = 'Removed' })
-  hl('DiffText', C.frost_2, '')
+  hl('DiffAdd', '', diff.add.line)
+  hl('DiffChange', '', diff.change.line)
+  hl('DiffDelete', '', diff.delete.line)
+  hl('DiffText', C.snow_0, diff.change.text)
+  hl('DiffTextAdd', C.snow_0, diff.add.text)
   hl('diffOldFile', C.frost_2, '')
   hl('diffNewFile', C.frost_1_primary, '')
 

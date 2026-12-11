@@ -7,10 +7,23 @@ local dap = require('dap')
 local dap_widgets = require('dap.ui.widgets')
 local dap_view = require('dap-view')
 
-vim.fn.sign_define('DapBreakpoint', { text = ConfigUtil.icons.dap.Breakpoint })
-vim.fn.sign_define('DapBreakpointCondition', { text = ConfigUtil.icons.dap.BreakpointCondition })
-vim.fn.sign_define('DapLogPoint', { text = ConfigUtil.icons.dap.LogPoint })
-vim.fn.sign_define('DapStopped', { text = ConfigUtil.icons.dap.Stopped })
+vim.fn.sign_define('DapBreakpoint', {
+  text = ConfigUtil.icons.dap.Breakpoint,
+  texthl = 'DapBreakpoint',
+})
+vim.fn.sign_define('DapBreakpointCondition', {
+  text = ConfigUtil.icons.dap.BreakpointCondition,
+  texthl = 'DapBreakpointCondition',
+})
+vim.fn.sign_define('DapLogPoint', {
+  text = ConfigUtil.icons.dap.LogPoint,
+  texthl = 'DapLogPoint',
+})
+vim.fn.sign_define('DapStopped', {
+  text = ConfigUtil.icons.dap.Stopped,
+  texthl = 'DapStopped',
+  linehl = 'DapStoppedLine',
+})
 
 vim.keymap.set('n', '<F5>', dap.continue, { desc = 'Dap start/continue' })
 vim.keymap.set('n', '<F10>', dap.step_over, { desc = 'Dap step over' })

@@ -4,6 +4,9 @@ local C = require('nordust.colors')
 local hl = require('nordust.utils').hl
 
 M.get = function()
+  if vim.o.background == 'light' then
+    hl('FzfLuaCursorLine', { link = 'PmenuSel' })
+  end
   hl('FzfLuaTitleFlags', C.aurora_yellow, C.night_0)
   hl('FzfLuaHeaderBind', C.frost_1_primary, '')
   hl('FzfLuaHeaderText', C.snow_0, '')

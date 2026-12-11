@@ -1,5 +1,7 @@
 local M = {}
 
+local module_dir = vim.fs.dirname(debug.getinfo(1, 'S').source:sub(2))
+
 M.is_table = function(value)
   return type(value) == 'table'
 end
@@ -34,26 +36,27 @@ M.hl = function(group, fg_or_link, bg, style)
   vim.api.nvim_set_hl(0, group, _style)
 end
 
----Get module files in target directory
----@param target string target directory name
----@return table modules name
+---Get modules relative to the loaded Nordust package
+---@param target string module directory relative to this file
+---@return string[] modules
 M.get_modules = function(target)
-  local files = {}
-  for _, file in ipairs(vim.api.nvim_get_runtime_file('lua/nordust/' .. target .. '/*.lua', true)) do
-    local fname = vim.fs.basename(file):match('(.+)%.lua$')
-    if fname == 'init' then
-      goto continue
+  local files, groups = {}, {}
+  local directory = vim.fs.joinpath(module_dir, target)
+  for path, kind in vim.fs.dir(directory, { depth = 2, follow = true }) do
+    if kind == 'file' or kind == 'link' then
+      local module = path:match('^([^/]+)%.lua$')
+      local group = path:match('^([^/]+)/init%.lua$')
+      if module and module ~= 'init' then
+        table.insert(files, module)
+      elseif group then
+        table.insert(groups, group)
+      end
     end
-    table.insert(files, fname)
-    ::continue::
   end
 
-  for _, file in ipairs(vim.api.nvim_get_runtime_file('lua/nordust/' .. target .. '/*/init.lua', true)) do
-    local dirname = vim.fs.basename(vim.fs.dirname(file))
-    table.insert(files, dirname)
-  end
-
-  return files
+  table.sort(files)
+  table.sort(groups)
+  return vim.list_extend(files, groups)
 end
 
 return M

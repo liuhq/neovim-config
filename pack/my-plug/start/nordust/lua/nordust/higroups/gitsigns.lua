@@ -8,17 +8,18 @@ M.get = function()
   hl('GitSignsChange', { link = 'Changed' })
   hl('GitSignsDelete', { link = 'Removed' })
 
-  hl('GitSignsAddInline', { link = 'Added' })
-  hl('GitSignsChangeInline', { link = 'Changed' })
-  hl('GitSignsDeleteInline', { link = 'Removed' })
+  hl('GitSignsAddPreview', { link = 'DiffAdd' })
+  hl('GitSignsDeletePreview', { link = 'DiffDelete' })
+  hl('GitSignsAddInline', { link = 'DiffTextAdd' })
+  hl('GitSignsChangeInline', { link = 'DiffText' })
+  hl('GitSignsDeleteInline', C.snow_0, C.diff.delete.text)
 
-  hl('GitSignsAddLnInline', { link = 'Added' })
-  hl('GitSignsChangeLnInline', { link = 'Changed' })
-  hl('GitSignsDeleteLnInline', { link = 'Removed' })
+  hl('GitSignsAddLnInline', { link = 'GitSignsAddInline' })
+  hl('GitSignsChangeLnInline', { link = 'GitSignsChangeInline' })
+  hl('GitSignsDeleteLnInline', { link = 'GitSignsDeleteInline' })
 
-  hl('GitSignsAddVirtLnInline', C.aurora_green, C.night_0)
-  hl('GitSignsChangeVirtLnInline', C.aurora_yellow, C.night_0)
-  hl('GitSignsDeleteVirtLnInline', C.aurora_red, C.night_0)
+  hl('GitSignsDeleteVirtLn', { link = 'DiffDelete' })
+  hl('GitSignsDeleteVirtLnInLine', { link = 'GitSignsDeleteInline' })
 end
 
 return M

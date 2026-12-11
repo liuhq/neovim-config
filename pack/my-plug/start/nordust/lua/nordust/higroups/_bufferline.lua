@@ -3,8 +3,10 @@ local M = {}
 local C = require('nordust.colors')
 
 M.get = function()
-  local active_fg = C.frost_1_primary
-  local active_bg = C.night_1
+  local selected = C.bufferline_selected
+  local active_fg = selected.fg
+  local active_bg = selected.bg
+  local active_underline = selected.underline
   local inactive_fg = C.night_3_bright
   local inactive_bg = C.base
 
@@ -12,9 +14,9 @@ M.get = function()
     -- buffers
     background = { bg = inactive_bg },
     buffer_visible = { fg = inactive_fg, bg = inactive_bg },
-    buffer_selected = { fg = active_fg, bg = active_bg, bold = true },     -- current
+    buffer_selected = { fg = active_fg, bg = active_bg, sp = active_underline, bold = true },
     -- Duplicate
-    duplicate_selected = { fg = active_fg, bg = active_bg, bold = true, italic = true },
+    duplicate_selected = { fg = active_fg, bg = active_bg, sp = active_underline, bold = true, italic = true },
     duplicate_visible = { fg = inactive_fg, bg = inactive_bg, italic = true },
     duplicate = { fg = inactive_fg, bg = inactive_bg, italic = true },
     -- tabs
@@ -25,7 +27,7 @@ M.get = function()
 
     tab_close = { fg = C.aurora_red, bg = inactive_bg },
     indicator_visible = { fg = C.aurora_orange, bg = inactive_bg },
-    indicator_selected = { fg = C.aurora_orange, bg = active_bg },
+    indicator_selected = { fg = C.aurora_orange, bg = active_bg, sp = active_underline },
     -- separators
     separator = { fg = C.snow_0, bg = inactive_bg },
     separator_visible = { fg = C.snow_0, bg = inactive_bg },
@@ -34,13 +36,13 @@ M.get = function()
     -- close buttons
     close_button = { fg = inactive_fg, bg = inactive_bg },
     close_button_visible = { fg = inactive_fg, bg = inactive_bg },
-    close_button_selected = { fg = C.aurora_red, bg = active_bg },
+    close_button_selected = { fg = C.aurora_red, bg = active_bg, sp = active_underline },
     -- Empty fill
     fill = { bg = C.base },
     -- Numbers
     numbers = { fg = inactive_fg, bg = inactive_bg },
     numbers_visible = { fg = inactive_fg, bg = inactive_bg },
-    numbers_selected = { fg = active_fg, bg = active_bg },
+    numbers_selected = { fg = active_fg, bg = active_bg, sp = active_underline },
     -- Errors
     error = { fg = inactive_fg, bg = inactive_bg, sp = C.aurora_red, undercurl = true },
     error_visible = { fg = inactive_fg, bg = inactive_bg, sp = C.aurora_red, undercurl = true },
@@ -72,11 +74,11 @@ M.get = function()
     -- Diagnostics
     diagnostic = { fg = inactive_fg, bg = inactive_bg },
     diagnostic_visible = { fg = inactive_fg, bg = inactive_bg },
-    diagnostic_selected = { fg = active_fg, bg = active_bg },
+    diagnostic_selected = { fg = active_fg, bg = active_bg, sp = active_underline },
     -- Modified
     modified = { fg = C.aurora_orange, bg = inactive_bg },
     modified_visible = { fg = C.aurora_orange, bg = inactive_bg },
-    modified_selected = { fg = C.aurora_orange, bg = active_bg },
+    modified_selected = { fg = C.aurora_orange, bg = active_bg, sp = active_underline },
 
     trunc_marker = { fg = C.snow_0, bg = C.base },
   }
