@@ -1,5 +1,3 @@
-vim.pack.add({ 'https://github.com/MunifTanjim/nui.nvim' })
-
 local event = require('nui.utils.autocmd').event
 local Input = require('nui.input')
 local UIInput = Input:extend('UIInput')

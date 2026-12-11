@@ -1,5 +1,3 @@
-vim.pack.add({ 'https://github.com/neovim/nvim-lspconfig' })
-
 local lsp_config_group = vim.api.nvim_create_augroup('LspConfig', { clear = true })
 local borders = {
   { ' ', 'NormalFloat' },
@@ -29,8 +27,8 @@ vim.api.nvim_create_autocmd('LspAttach', {
     end
     --- source action that apply to the whole file
     if client.server_capabilities.codeActionProvider ~= nil
-        and type(client.server_capabilities.codeActionProvider) ~= 'boolean'
-        and client.server_capabilities.codeActionProvider.codeActionKinds ~= nil
+      and type(client.server_capabilities.codeActionProvider) ~= 'boolean'
+      and client.server_capabilities.codeActionProvider.codeActionKinds ~= nil
     then
       local source_actions = vim.tbl_filter(function(action)
         return vim.startswith(action, 'source.')
@@ -129,11 +127,13 @@ vim.lsp.enable({
   'dotls',
   'eslint',
   'gdscript',
+  'gopls',
   'html',
   'jsonls',
+  'just',
   'lua_ls',
   'nixd',
-  'rumdl',
+  'oxlint',
   'tailwindcss',
   'taplo',
   'ts_ls',

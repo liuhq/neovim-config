@@ -1,5 +1,3 @@
-vim.pack.add({ 'https://github.com/nvim-mini/mini.ai' })
-
 require('mini.ai').setup({
   mappings = {
     around_next = 'aN',

@@ -1,8 +1,3 @@
-vim.pack.add({
-  'https://codeberg.org/mfussenegger/nvim-dap',
-  'https://github.com/igorlfs/nvim-dap-view',
-})
-
 local dap = require('dap')
 local dap_widgets = require('dap.ui.widgets')
 local dap_view = require('dap-view')

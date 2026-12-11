@@ -1,5 +1,3 @@
-vim.pack.add({ 'https://github.com/ibhagwan/fzf-lua' })
-
 local icons = ConfigUtil.icons
 local set = vim.keymap.set
 

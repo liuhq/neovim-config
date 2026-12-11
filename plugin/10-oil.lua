@@ -1,5 +1,3 @@
-vim.pack.add({ 'https://github.com/stevearc/oil.nvim' })
-
 -- Declare a global function to retrieve the current directory
 function _G.get_oil_winbar()
   local bufnr = vim.api.nvim_win_get_buf(vim.g.statusline_winid)

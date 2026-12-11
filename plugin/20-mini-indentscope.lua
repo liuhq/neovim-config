@@ -1,5 +1,3 @@
-vim.pack.add({ 'https://github.com/nvim-mini/mini.indentscope' })
-
 local indentscope = require('mini.indentscope')
 indentscope.setup({
   draw = {

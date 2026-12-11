@@ -70,13 +70,13 @@ o.fileformats = 'unix,dos'
 
 --- default: l t T o O C F
 vim.opt.shortmess:append({
-    l = false,
-    W = true,
-    I = true,
-    c = true,
-    C = true,
-    S = true,
-    s = true,
+  l = false,
+  W = true,
+  I = true,
+  c = true,
+  C = true,
+  S = true,
+  s = true,
 })
 
 o.undofile = true
@@ -90,49 +90,49 @@ o.updatetime = 200
 local cursor_group = vim.api.nvim_create_augroup('CursorGroup', { clear = true })
 -- restore cursor position
 vim.api.nvim_create_autocmd('BufReadPost', {
-    group = cursor_group,
-    callback = function ()
-        local line = vim.fn.line('\'"')
-        if line > 1 and line <= vim.fn.line('$') then
-            vim.cmd.normal('g\'"')
-        end
-    end,
+  group = cursor_group,
+  callback = function()
+    local line = vim.fn.line('\'"')
+    if line > 1 and line <= vim.fn.line('$') then
+      vim.cmd.normal('g\'"')
+    end
+  end,
 })
 
 -- VimLeave * set guicursor= | call chansend(v:stderr, "\x1b[ q")
 vim.api.nvim_create_autocmd('VimLeave', {
-    group = cursor_group,
-    callback = function ()
-        vim.o.guicursor = ''
-        vim.fn.chansend(vim.v.stderr, '\x1b[ q')
-    end,
+  group = cursor_group,
+  callback = function()
+    vim.o.guicursor = ''
+    vim.fn.chansend(vim.v.stderr, '\x1b[ q')
+  end,
 })
 
 -- the cursor will redraw its shape when neovim is suspended or resumed
 vim.api.nvim_create_autocmd('VimSuspend', {
-    group = cursor_group,
-    callback = function ()
-        vim.o.guicursor = ''
-        vim.fn.chansend(vim.v.stderr, '\x1b[ q')
-        vim.cmd("silent !echo -ne '\\e[0 q'")
-    end,
+  group = cursor_group,
+  callback = function()
+    vim.o.guicursor = ''
+    vim.fn.chansend(vim.v.stderr, '\x1b[ q')
+    vim.cmd("silent !echo -ne '\\e[0 q'")
+  end,
 })
 vim.api.nvim_create_autocmd('VimResume', {
-    group = cursor_group,
-    callback = function ()
-        vim.o.guicursor = 'n-o:block,v-c:hor18,i-ci-ve:ver10,r-cr-sm:block,a:blinkwait700-blinkoff400-blinkon250'
-    end,
+  group = cursor_group,
+  callback = function()
+    vim.o.guicursor = 'n-o:block,v-c:hor18,i-ci-ve:ver10,r-cr-sm:block,a:blinkwait700-blinkoff400-blinkon250'
+  end,
 })
 
 -- highlight after copy
 vim.api.nvim_create_autocmd('TextYankPost', {
-    pattern = '*',
-    group = vim.api.nvim_create_augroup('YankHighlightGroup', { clear = true }),
-    callback = function ()
-        vim.hl.on_yank({
-            timeout = 100,
-        })
-    end,
+  pattern = '*',
+  group = vim.api.nvim_create_augroup('YankHighlightGroup', { clear = true }),
+  callback = function()
+    vim.hl.on_yank({
+      timeout = 100,
+    })
+  end,
 })
 
 
@@ -158,22 +158,22 @@ local keymap = vim.keymap
 --      c -- Cmdline
 --]]
 
-keymap.set('n', '<esc>', function ()
-    vim.cmd('nohlsearch')
+keymap.set('n', '<esc>', function()
+  vim.cmd('nohlsearch')
 end, { silent = true, desc = 'Clear hlsearch' })
 
 -- https://github.com/mhinz/vim-galore#saner-behavior-of-n-and-n
-keymap.set('n', 'n', function ()
-    vim.api.nvim_feedkeys(vim.v.searchforward == 1 and 'n' or 'N' .. 'zv', 'n', false)
+keymap.set('n', 'n', function()
+  vim.api.nvim_feedkeys(vim.v.searchforward == 1 and 'n' or 'N' .. 'zv', 'n', false)
 end, { silent = true, desc = 'Better next search' })
-keymap.set({ 'x', 'o' }, 'n', function ()
-    vim.api.nvim_feedkeys(vim.v.searchforward == 1 and 'n' or 'N', 'n', false)
+keymap.set({ 'x', 'o' }, 'n', function()
+  vim.api.nvim_feedkeys(vim.v.searchforward == 1 and 'n' or 'N', 'n', false)
 end, { silent = true, desc = 'Better next search' })
-keymap.set('n', 'N', function ()
-    vim.api.nvim_feedkeys(vim.v.searchforward == 1 and 'N' or 'n' .. 'zv', 'n', false)
+keymap.set('n', 'N', function()
+  vim.api.nvim_feedkeys(vim.v.searchforward == 1 and 'N' or 'n' .. 'zv', 'n', false)
 end, { silent = true, desc = 'Better prev search' })
-keymap.set({ 'x', 'o' }, 'N', function ()
-    vim.api.nvim_feedkeys(vim.v.searchforward == 1 and 'N' or 'n', 'n', false)
+keymap.set({ 'x', 'o' }, 'N', function()
+  vim.api.nvim_feedkeys(vim.v.searchforward == 1 and 'N' or 'n', 'n', false)
 end, { silent = true, desc = 'Better prev search' })
 
 -- without yank --
@@ -242,30 +242,30 @@ local ConfigUtil = {}
 _G.ConfigUtil = ConfigUtil
 
 ConfigUtil.icons = {
-    dap = {
-        Stopped = '󰁕 ',
-        Breakpoint = ' ',
-        BreakpointCondition = ' ',
-        LogPoint = ' ',
-    },
-    diagnostics = {
-        Sign = '▪',
-        Error = '',
-        Warn = '',
-        Info = '',
-        Hint = '',
-    },
-    git = {
-        added = '󰐕',
-        changed = '󰧞',
-        removed = '󰍴',
-    },
-    file_status = {
-        modified = '',
-        readonly = '󰌾',
-        unnamed = '󰜥',
-        newfile = '󰈔',
-    },
+  dap = {
+    Stopped = '󰁕 ',
+    Breakpoint = ' ',
+    BreakpointCondition = ' ',
+    LogPoint = ' ',
+  },
+  diagnostics = {
+    Sign = '▪',
+    Error = '',
+    Warn = '',
+    Info = '',
+    Hint = '',
+  },
+  git = {
+    added = '󰐕',
+    changed = '󰧞',
+    removed = '󰍴',
+  },
+  file_status = {
+    modified = '',
+    readonly = '󰌾',
+    unnamed = '󰜥',
+    newfile = '󰈔',
+  },
 }
 
 
@@ -273,3 +273,5 @@ ConfigUtil.icons = {
 -- Colorscheme
 ----------------------------------------//
 vim.cmd.colorscheme 'nordust'
+
+require('config.plugins')
